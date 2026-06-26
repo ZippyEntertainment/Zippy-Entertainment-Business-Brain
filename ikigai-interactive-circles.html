@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ikigai Discovery · Zippy · June 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple-50:#EEEDFE; --purple-100:#CECBF6; --purple-200:#AFA9EC; --purple-400:#7F77DD;
+    --purple-600:#534AB7; --purple-800:#3C3489; --purple-900:#26215C;
+    --teal-50:#E1F5EE; --teal-400:#1D9E75; --teal-600:#0F6E56; --teal-800:#085041;
+    --coral-50:#FAECE7; --coral-400:#D85A30; --coral-600:#993C1D; --coral-800:#712B13;
+    --amber-50:#FAEEDA; --amber-400:#EF9F27; --amber-600:#854F0B; --amber-800:#633806;
+    --green-400:#1D9E75; --red-400:#D85A30;
+    --ink:#262432; --ink-soft:#5a5870; --ink-faint:#9b99ab;
+    --paper:#ffffff; --cream:#faf9f6; --line:#ece9f5;
+    --radius-md:10px; --radius-lg:16px; --radius-xl:22px;
+    --font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    --font-serif:Georgia,'Times New Roman',serif;
+    --shadow-sm:0 2px 12px rgba(60,52,137,0.06);
+    --shadow-md:0 8px 30px rgba(60,52,137,0.10);
+    --shadow-lg:0 20px 50px rgba(60,52,137,0.14);
+  }
+
+  body {
+    font-family:var(--font-sans); color:var(--ink); line-height:1.7;
+    padding:2rem 1rem 4rem;
+    background:
+      radial-gradient(1100px 600px at 12% -5%, rgba(127,119,221,0.14), transparent 55%),
+      radial-gradient(900px 500px at 95% 8%, rgba(29,158,117,0.10), transparent 50%),
+      radial-gradient(800px 600px at 50% 110%, rgba(216,90,48,0.08), transparent 55%),
+      #f6f4fb;
+    background-attachment:fixed; overflow-x:hidden;
+  }
+  .page { max-width:780px; margin:0 auto; }
+
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.16,.84,.44,1), transform .7s cubic-bezier(.16,.84,.44,1); }
+  .reveal.in { opacity:1; transform:none; }
+  .stagger > * { opacity:0; transform:translateY(22px); transition:opacity .6s cubic-bezier(.16,.84,.44,1), transform .6s cubic-bezier(.16,.84,.44,1); }
+  .stagger.in > * { opacity:1; transform:none; }
+  .stagger.in > *:nth-child(1){transition-delay:.05s} .stagger.in > *:nth-child(2){transition-delay:.13s}
+  .stagger.in > *:nth-child(3){transition-delay:.21s} .stagger.in > *:nth-child(4){transition-delay:.29s}
+  .stagger.in > *:nth-child(5){transition-delay:.37s} .stagger.in > *:nth-child(6){transition-delay:.45s}
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .stagger > * { opacity:1 !important; transform:none !important; transition:none; }
+    .blob, .hero-sentence, .pulse, .ik-ring { animation:none !important; }
+  }
+
+  .print-bar { text-align:center; margin-bottom:2rem; }
+  .print-btn {
+    font-family:var(--font-sans); font-size:13px; font-weight:600; padding:11px 26px;
+    border-radius:var(--radius-md); cursor:pointer; color:#fff; border:none;
+    background:linear-gradient(135deg,var(--purple-400),var(--purple-600)); box-shadow:var(--shadow-md);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .print-btn:hover { transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+
+  /* hero */
+  .hero { position:relative; text-align:center; overflow:hidden; padding:4rem 2rem 3rem;
+    background:var(--paper); border-radius:var(--radius-xl); box-shadow:var(--shadow-lg); margin-bottom:2.5rem; }
+  .blob { position:absolute; border-radius:50%; filter:blur(48px); opacity:.5; z-index:0; }
+  .blob-1{width:280px;height:280px;background:var(--purple-200);top:-90px;left:-70px;animation:float1 11s ease-in-out infinite}
+  .blob-2{width:240px;height:240px;background:#9FE1CB;bottom:-90px;right:-60px;animation:float2 13s ease-in-out infinite}
+  .blob-3{width:200px;height:200px;background:#F5C4B3;bottom:-70px;left:30%;animation:float1 15s ease-in-out infinite}
+  @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,-20px)}}
+  @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,18px)}}
+  .hero-inner{position:relative;z-index:1}
+  .hero-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--purple-600);font-weight:600;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s ease forwards .2s}
+  .hero-sentence{font-family:var(--font-serif);font-size:25px;font-style:italic;line-height:1.55;color:var(--ink);max-width:640px;margin:0 auto 2rem;opacity:0;animation:fadeUp 1s ease forwards .45s}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .tag-row{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;opacity:0;animation:fadeUp .9s ease forwards .8s}
+  .tag{font-size:12px;padding:5px 15px;border-radius:30px;font-weight:500;background:var(--purple-50);color:var(--purple-800);border:1px solid var(--purple-100);transition:transform .2s ease,box-shadow .2s ease}
+  .tag:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+
+  .section{margin-bottom:2.75rem}
+  .section-label{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--purple-600);font-weight:700;margin-bottom:1.1rem}
+  .section-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--purple-100),transparent)}
+
+  .card{background:var(--paper);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:1.4rem 1.6rem;margin-bottom:.85rem;transition:transform .3s cubic-bezier(.16,.84,.44,1),box-shadow .3s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+  .card-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:.5rem}
+  .card-body{font-size:14px;color:var(--ink-soft);line-height:1.7}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.85rem}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:.85rem}
+
+  /* ════ INTERACTIVE IKIGAI CIRCLES ════ */
+  .ikigai-stage {
+    position:relative;
+    background:linear-gradient(160deg, rgba(255,255,255,0.55), rgba(238,237,254,0.35));
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius:var(--radius-xl);
+    box-shadow:var(--shadow-lg);
+    padding:2rem 1rem 1.5rem;
+    overflow:hidden;
+  }
+  .ikigai-stage .stage-glow { position:absolute; inset:0; background:radial-gradient(500px 400px at 50% 45%, rgba(127,119,221,0.12), transparent 70%); pointer-events:none; }
+
+  .ik-wrap { position:relative; width:100%; max-width:560px; margin:0 auto; aspect-ratio:1/1; }
+  .ik-svg { width:100%; height:100%; display:block; touch-action:manipulation; }
+
+  .ik-circle {
+    cursor:pointer;
+    transition:opacity .45s ease, transform .45s cubic-bezier(.34,1.56,.64,1);
+    transform-box:fill-box; transform-origin:center;
+  }
+  .ik-circle .ring {
+    transition:stroke-width .4s ease, filter .4s ease, opacity .4s ease;
+  }
+  .ik-circle .fill {
+    transition:opacity .45s ease;
+  }
+  /* dimmed state when another is active */
+  .ik-wrap.has-active .ik-circle:not(.active) { opacity:.32; }
+  .ik-wrap.has-active .ik-circle:not(.active) .fill { opacity:.28; }
+  /* active circle pops */
+  .ik-circle.active { transform:scale(1.035); }
+  .ik-circle.active .fill { opacity:.92 !important; }
+  .ik-circle.active .ring { stroke-width:4; }
+
+  .ik-label { font-family:var(--font-sans); font-weight:700; pointer-events:none; transition:opacity .4s ease; }
+  .ik-sub { font-family:var(--font-sans); font-weight:500; pointer-events:none; transition:opacity .4s ease; }
+  .ik-center-word { font-family:var(--font-serif); font-style:italic; font-weight:700; fill:var(--purple-900); pointer-events:none; }
+
+  .ik-ring { animation:breathe 7s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+  @keyframes breathe { 0%,100%{transform:scale(1)} 50%{transform:scale(1.012)} }
+
+  /* detail panel */
+  .ik-panel {
+    margin-top:1.5rem; min-height:118px;
+    background:rgba(255,255,255,0.65);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.7);
+    border-radius:var(--radius-lg);
+    padding:1.3rem 1.5rem;
+    box-shadow:var(--shadow-sm);
+    transition:border-color .4s ease;
+  }
+  .ik-panel-head { display:flex; align-items:center; gap:10px; margin-bottom:.6rem; }
+  .ik-dot { width:13px; height:13px; border-radius:50%; flex-shrink:0; transition:background .4s ease; background:var(--purple-400); }
+  .ik-panel-title { font-size:15px; font-weight:700; color:var(--ink); transition:color .3s ease; }
+  .ik-panel-body { font-size:14px; color:var(--ink-soft); line-height:1.7; }
+  .ik-strengths { display:flex; flex-wrap:wrap; gap:7px; margin-top:.9rem; }
+  .ik-chip { font-size:12px; font-weight:600; padding:5px 13px; border-radius:20px; background:var(--purple-50); color:var(--purple-800); border:1px solid var(--purple-100); transition:transform .2s ease; }
+  .ik-chip:hover { transform:translateY(-2px); }
+  .ik-hint { text-align:center; font-size:12px; color:var(--ink-faint); margin-top:1rem; font-style:italic; }
+
+  /* circle/colour mode classes for panel */
+  .mode-love   .ik-dot{background:var(--purple-400)} .mode-love   .ik-panel-title{color:var(--purple-800)} .mode-love .ik-chip{background:var(--purple-50);color:var(--purple-800);border-color:var(--purple-100)} .mode-love .ik-panel{border-color:var(--purple-200)}
+  .mode-good   .ik-dot{background:var(--teal-400)}   .mode-good   .ik-panel-title{color:var(--teal-800)}   .mode-good .ik-chip{background:var(--teal-50);color:var(--teal-800);border-color:#9FE1CB} .mode-good .ik-panel{border-color:#9FE1CB}
+  .mode-world  .ik-dot{background:var(--amber-400)}  .mode-world  .ik-panel-title{color:var(--amber-800)}  .mode-world .ik-chip{background:var(--amber-50);color:var(--amber-800);border-color:#FAC775} .mode-world .ik-panel{border-color:#FAC775}
+  .mode-paid   .ik-dot{background:var(--coral-400)}  .mode-paid   .ik-panel-title{color:var(--coral-800)}  .mode-paid .ik-chip{background:var(--coral-50);color:var(--coral-800);border-color:#F5C4B3} .mode-paid .ik-panel{border-color:#F5C4B3}
+
+  /* letter / archetype / etc (shared with previous) */
+  .letter{font-family:var(--font-serif);font-size:16px;line-height:1.9;color:var(--ink)}
+  .letter p{margin-bottom:1.25rem}
+  .letter-question{font-style:italic;color:var(--purple-800);border-left:3px solid var(--purple-400);padding-left:1.3rem;margin-top:.5rem;background:linear-gradient(90deg,var(--purple-50),transparent);padding-top:.75rem;padding-bottom:.75rem;border-radius:0 var(--radius-md) var(--radius-md) 0}
+  .archetype-name{font-size:30px;font-weight:700;margin-bottom:.3rem;background:linear-gradient(120deg,var(--purple-600),var(--coral-400));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .archetype-tag{font-size:15px;font-style:italic;color:var(--ink-soft);margin-bottom:1.5rem}
+  .mini-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-faint);font-weight:600;margin-bottom:.5rem}
+  .badge{display:inline-block;font-size:11px;padding:4px 12px;border-radius:20px;margin-right:6px;margin-bottom:6px;font-weight:600}
+  .b-purple{background:var(--purple-50);color:var(--purple-800)} .b-teal{background:var(--teal-50);color:var(--teal-800)} .b-coral{background:var(--coral-50);color:var(--coral-800)}
+  .niche-accent{border-left:4px solid var(--purple-400)}
+  .niche-test{background:linear-gradient(135deg,var(--purple-50),var(--cream));border-radius:var(--radius-md);padding:1.1rem 1.3rem;margin-top:1rem}
+  .niche-test-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--purple-600);font-weight:700;margin-bottom:.5rem}
+  .niche-test-phrase{font-family:var(--font-serif);font-style:italic;font-size:16px;color:var(--ink);line-height:1.5}
+  .action-row{display:flex;gap:.85rem;align-items:flex-start;padding:.85rem 0;border-bottom:1px solid var(--line)}
+  .action-row:last-child{border-bottom:none}
+  .action-dot{width:9px;height:9px;border-radius:50%;background:var(--purple-400);margin-top:7px;flex-shrink:0;box-shadow:0 0 0 4px var(--purple-50)}
+  .action-dot.red{background:var(--coral-400);box-shadow:0 0 0 4px var(--coral-50)}
+  .action-label{min-width:84px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--purple-600);padding-top:2px}
+  .action-text{font-size:14px;color:var(--ink-soft);line-height:1.65}
+  .energy-feed{border-left:4px solid var(--green-400)} .energy-drain{border-left:4px solid var(--red-400)}
+  .horizon{font-family:var(--font-serif);font-size:15px;line-height:1.9;color:var(--ink-soft)} .horizon p{margin-bottom:1rem}
+  .quote-card{position:relative;background:linear-gradient(135deg,var(--purple-50),#fff);border-left:4px solid var(--purple-400);border-radius:var(--radius-lg);padding:1.6rem 1.8rem;margin-bottom:.85rem;box-shadow:var(--shadow-sm);transition:transform .3s ease,box-shadow .3s ease}
+  .quote-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  .quote-card::before{content:"\201C";position:absolute;top:-6px;left:14px;font-family:var(--font-serif);font-size:64px;color:var(--purple-200);line-height:1}
+  .quote-text{font-family:var(--font-serif);font-size:16px;font-style:italic;color:var(--purple-900);line-height:1.65;margin-bottom:.75rem;position:relative;z-index:1;padding-left:1.4rem}
+  .quote-attr{font-size:12px;color:var(--purple-600);padding-left:1.4rem;font-weight:500}
+  .mantra-card{text-align:center;padding:2.8rem 1rem;background:linear-gradient(135deg,#fff,var(--purple-50))}
+  .mantra-line{font-size:21px;font-weight:600;color:var(--ink);line-height:1.7;padding:.4rem 0}
+  .mantra-line span{background:linear-gradient(120deg,var(--purple-600),var(--coral-400));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .next-row{display:flex;gap:1rem;align-items:flex-start;padding:.85rem 0;border-bottom:1px solid var(--line)}
+  .next-row:last-child{border-bottom:none}
+  .next-label{min-width:92px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--purple-600);padding-top:2px}
+  .next-text{font-size:14px;color:var(--ink-soft);line-height:1.65}
+  .closing{text-align:center;padding:3rem 1rem 1rem;font-family:var(--font-serif);font-size:18px;font-style:italic;color:var(--ink-soft);line-height:1.8}
+  .closing .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--purple-400);margin:0 6px;animation:pulse 2s ease-in-out infinite;vertical-align:middle}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.6);opacity:1}}
+
+  @media print{
+    body{background:#fff;padding:0}
+    .print-bar{display:none}
+    .reveal,.stagger>*{opacity:1!important;transform:none!important}
+    .card,.hero,.quote-card,.circle-card,.ikigai-stage{break-inside:avoid;box-shadow:none}
+    .blob{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">⬇ Print or Save as PDF</button>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Ikigai Discovery · Zippy · June 13, 2026</div>
+      <div class="hero-sentence">"I help people who feel left behind by change find confidence, clarity, and their next chapter — by translating complexity into action and showing them someone just like them already figured it out."</div>
+      <div class="tag-row">
+        <span class="tag">Human translator</span><span class="tag">Experience architect</span>
+        <span class="tag">Veteran-owned</span><span class="tag">Gilbert, AZ</span><span class="tag">Since 2014</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ INTERACTIVE IKIGAI ════ -->
+  <div class="section reveal">
+    <div class="section-label">Your Ikigai · interactive map</div>
+    <div class="ikigai-stage">
+      <div class="stage-glow"></div>
+      <div class="ik-wrap" id="ikWrap">
+        <svg class="ik-svg" viewBox="0 0 560 560" id="ikSvg" role="img" aria-label="Interactive Ikigai diagram with four overlapping circles">
+          <defs>
+            <radialGradient id="gLove" cx="50%" cy="50%" r="65%">
+              <stop offset="0%" stop-color="#CECBF6"/><stop offset="100%" stop-color="#AFA9EC"/>
+            </radialGradient>
+            <radialGradient id="gGood" cx="50%" cy="50%" r="65%">
+              <stop offset="0%" stop-color="#9FE1CB"/><stop offset="100%" stop-color="#5DCAA5"/>
+            </radialGradient>
+            <radialGradient id="gWorld" cx="50%" cy="50%" r="65%">
+              <stop offset="0%" stop-color="#FAC775"/><stop offset="100%" stop-color="#EF9F27"/>
+            </radialGradient>
+            <radialGradient id="gPaid" cx="50%" cy="50%" r="65%">
+              <stop offset="0%" stop-color="#F5C4B3"/><stop offset="100%" stop-color="#F0997B"/>
+            </radialGradient>
+            <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="6" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <g class="ik-ring">
+            <!-- TOP · What you LOVE -->
+            <g class="ik-circle" data-mode="love" tabindex="0" role="button" aria-label="What you love">
+              <circle class="fill" cx="280" cy="205" r="175" fill="url(#gLove)" opacity="0.55"/>
+              <circle class="ring" cx="280" cy="205" r="175" fill="none" stroke="#7F77DD" stroke-width="2.5"/>
+              <text class="ik-label" x="280" y="78" text-anchor="middle" font-size="17" fill="#26215C">WHAT YOU LOVE</text>
+              <text class="ik-sub" x="280" y="100" text-anchor="middle" font-size="12.5" fill="#3C3489">Creating joy &amp; experiences</text>
+            </g>
+            <!-- LEFT · What you're GOOD AT -->
+            <g class="ik-circle" data-mode="good" tabindex="0" role="button" aria-label="What you are good at">
+              <circle class="fill" cx="205" cy="355" r="175" fill="url(#gGood)" opacity="0.55"/>
+              <circle class="ring" cx="205" cy="355" r="175" fill="none" stroke="#1D9E75" stroke-width="2.5"/>
+              <text class="ik-label" x="92" y="430" text-anchor="middle" font-size="17" fill="#04342C">GOOD AT</text>
+              <text class="ik-sub" x="92" y="452" text-anchor="middle" font-size="12.5" fill="#085041">Trust &amp; translation</text>
+            </g>
+            <!-- RIGHT · What the WORLD NEEDS -->
+            <g class="ik-circle" data-mode="world" tabindex="0" role="button" aria-label="What the world needs">
+              <circle class="fill" cx="355" cy="355" r="175" fill="url(#gWorld)" opacity="0.55"/>
+              <circle class="ring" cx="355" cy="355" r="175" fill="none" stroke="#EF9F27" stroke-width="2.5"/>
+              <text class="ik-label" x="468" y="430" text-anchor="middle" font-size="17" fill="#412402">WORLD NEEDS</text>
+              <text class="ik-sub" x="468" y="452" text-anchor="middle" font-size="12.5" fill="#633806">Guidance through change</text>
+            </g>
+            <!-- BOTTOM · What you can be PAID FOR -->
+            <g class="ik-circle" data-mode="paid" tabindex="0" role="button" aria-label="What you can be paid for">
+              <circle class="fill" cx="280" cy="430" r="175" fill="url(#gPaid)" opacity="0.55"/>
+              <circle class="ring" cx="280" cy="430" r="175" fill="none" stroke="#D85A30" stroke-width="2.5"/>
+              <text class="ik-label" x="280" y="538" text-anchor="middle" font-size="17" fill="#4A1B0C">PAID FOR</text>
+              <text class="ik-sub" x="280" y="558" text-anchor="middle" font-size="12.5" fill="#712B13">Experiences &amp; expertise</text>
+            </g>
+            <!-- center -->
+            <text class="ik-center-word" x="280" y="312" text-anchor="middle" font-size="26">ikigai</text>
+            <text class="ik-center-word" x="280" y="338" text-anchor="middle" font-size="12" fill="#534AB7" font-style="italic">reason for being</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="ik-panel" id="ikPanel">
+        <div class="ik-panel-head">
+          <span class="ik-dot" id="ikDot"></span>
+          <span class="ik-panel-title" id="ikTitle">Tap a circle to explore your four strengths</span>
+        </div>
+        <div class="ik-panel-body" id="ikBody">Each circle holds one part of your Ikigai. Click one to highlight it and see the strengths inside. Move your cursor away — or tap the center — to reset.</div>
+        <div class="ik-strengths" id="ikChips"></div>
+      </div>
+      <div class="ik-hint">Click a circle to lock focus · release to dim back · tap center to reset</div>
+    </div>
+  </div>
+
+  <!-- LETTER -->
+  <div class="section reveal">
+    <div class="section-label">A letter to you</div>
+    <div class="card">
+      <div class="letter">
+        <p>You have spent your entire life solving the same problem in different rooms. As a kid you organized the neighborhood kids into something worth showing up for. In the Army you moved people through hard things. At Zippy you turned ordinary afternoons into memories families still talk about. And right now, at 60, you are sitting in an AI bootcamp making sure the people around you don't get left behind. Different rooms. Same mission. You have always been the person who builds the bridge and then helps everyone else cross it.</p>
+        <p>What your answers reveal — and what you probably undervalue — is that your unfair advantage isn't any single skill. It's the stack. You understand systems AND people. You've survived loss AND built something from it. You can walk into a school, a corporate boardroom, a community festival, or an AI classroom and make every person in the room feel like they belong and like they can do this. That combination cannot be learned in 90 days. It took every chapter of your life to build, and it is genuinely rare.</p>
+        <div class="letter-question">Here's the question worth sitting with: What would you build if you stopped measuring your value by how many events you book — and started measuring it by how many people you help find their footing in a world that moves too fast for most of them?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARCHETYPE -->
+  <div class="section reveal">
+    <div class="section-label">Your archetype</div>
+    <div class="card">
+      <div class="archetype-name">The Bridge Builder</div>
+      <div class="archetype-tag">Someone who stands between complexity and the people who need it — and makes the crossing feel safe.</div>
+      <div class="grid2">
+        <div><div class="mini-label">Famous examples</div><div class="card-body">Fred Rogers — made the complicated world safe for children. Bob Newhart — turned real human confusion into connection. Colin Powell — translated military complexity into civilian understanding.</div></div>
+        <div><div class="mini-label">Superpower</div><div class="card-body" style="margin-bottom:.85rem;">Making people feel capable. You don't just explain — you remove the fear first, then the confusion.</div><div class="mini-label">Kryptonite</div><div class="card-body">Underpricing your wisdom because helping feels natural. Staying in the service role when you're built to lead.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAPS -->
+  <div class="section reveal">
+    <div class="section-label">Pattern overlaps</div>
+    <div class="grid2 stagger">
+      <div class="card niche-accent"><div class="card-title">Passion — love ∩ good at</div><div class="card-body">Creating experiences that move people. Whether it's a foam party or an AI workshop, you lose time doing it and you're masterful at it.</div></div>
+      <div class="card niche-accent"><div class="card-title">Mission — love ∩ world needs</div><div class="card-body">Helping people in transition find confidence. Veterans, small business owners, adults 50+. The world needs guides who've actually crossed the river.</div></div>
+      <div class="card niche-accent"><div class="card-title">Vocation — world needs ∩ paid for</div><div class="card-body">AI translation and experience design for everyday people. The market is there, the demand is proven, and almost nobody is serving it the way you can.</div></div>
+      <div class="card niche-accent"><div class="card-title">Profession — good at ∩ paid for</div><div class="card-body">Building trust and delivering outcomes at events, in consulting, in education. People pay for confidence. You manufacture confidence naturally.</div></div>
+    </div>
+  </div>
+
+  <!-- NICHE -->
+  <div class="section reveal">
+    <div class="section-label">Your niche</div>
+    <div class="card niche-accent">
+      <div style="margin-bottom:1rem;"><span class="badge b-purple">Who</span><div class="card-body" style="margin-top:.5rem;">Small business owners, adults 50+, and veterans who feel overwhelmed by change — especially the AI and technology shift happening right now — and are afraid they've already been left behind.</div></div>
+      <div style="margin-bottom:1rem;"><span class="badge b-teal">Problem</span><div class="card-body" style="margin-top:.5rem;">They have the drive, the experience, and the work ethic — but nobody is explaining the new tools in a way they can actually use, and the fear of falling behind is paralyzing them.</div></div>
+      <div style="margin-bottom:1rem;"><span class="badge b-coral">Differentiator</span><div class="card-body" style="margin-top:.5rem;">You are living proof that it's possible. You learned AI at 60, rebuilt after loss, built a business from scratch, and can speak their language because you were them not long ago.</div></div>
+      <div class="niche-test"><div class="niche-test-label">Test phrase — say this at dinner</div><div class="niche-test-phrase">"I help small business owners and people over 50 use AI to stay competitive — without needing to be a tech person."</div></div>
+    </div>
+  </div>
+
+  <!-- ONE THING -->
+  <div class="section reveal">
+    <div class="section-label">The one thing — 90-day focus</div>
+    <div class="card">
+      <div style="font-size:16px;font-weight:600;color:var(--purple-800);margin-bottom:1rem;line-height:1.4;">Package and launch one AI workshop for small business owners or adults 50+ in the Phoenix metro area.</div>
+      <div class="card-body" style="margin-bottom:1.25rem;">You already have the knowledge, the relationships, the credibility, and the audience. Libraries, churches, HOAs, and schools already trust you and host programs. This is the highest-leverage first move because it generates revenue, builds a new reputation lane, and proves the concept with real humans before you build anything bigger.</div>
+      <div class="action-row"><div class="action-dot"></div><div class="action-label">Today</div><div class="action-text">Write one paragraph describing who the workshop is for, what problem it solves, and what they'll walk away with.</div></div>
+      <div class="action-row"><div class="action-dot"></div><div class="action-label">This week</div><div class="action-text">Contact one library, HOA, or church in Gilbert or the Phoenix metro and pitch a free or low-cost 90-minute "AI for Your Business" event.</div></div>
+      <div class="action-row"><div class="action-dot"></div><div class="action-label">This month</div><div class="action-text">Run the first workshop. Get testimonials. Refine it. Then price the next one.</div></div>
+    </div>
+  </div>
+
+  <!-- HOW THIS CHANGES YOUR BUSINESS -->
+  <div class="section reveal">
+    <div class="section-label">How this changes your business</div>
+    <div class="grid2 stagger">
+      <div class="card"><div class="card-title">Marketing changes</div><div class="card-body">Stop marketing as "an entertainer." Start marketing as an experience company and a trusted guide for people navigating change. Two lanes, two audiences, one unified brand: Zippy creates joy and Zippy helps you grow.</div></div>
+      <div class="card"><div class="card-title">Sales changes</div><div class="card-body">Stop quoting by the hour. Start selling by the outcome. A school isn't buying foam — they're buying an unforgettable student celebration. A business owner isn't buying a workshop — they're buying confidence and relevance.</div></div>
+      <div class="card"><div class="card-title">Offer and pricing changes</div><div class="card-body">Bundle into experience packages starting at $1,495. Test AI consulting at $300–$500/month for 3–5 local business owner clients. School Festival Experience at $2,495+. Corporate Family Experience at $3,995+.</div></div>
+      <div class="card"><div class="card-title">What to say no to</div><div class="card-body">Low-ticket single-service bookings that don't move toward either lane. Clients who want to nickel-and-dime a veteran-owned business with a decade of proof. Complexity that doesn't serve your two core audiences.</div></div>
+    </div>
+  </div>
+
+  <!-- CONTENT PILLARS -->
+  <div class="section reveal">
+    <div class="section-label">Your three content pillars</div>
+    <div class="grid3 stagger">
+      <div class="card"><div class="card-title">Pillar 1 · Reinvention is for everyone</div><div class="card-body" style="font-size:13px;">— "What I learned about starting over at 60 that I wish someone had told me at 40"<br><br>— "The moment I realized AI wasn't going to replace me — it was going to help me"<br><br>— "Why veterans make the best entrepreneurs (and how to find your next mission)"</div></div>
+      <div class="card"><div class="card-title">Pillar 2 · AI for real people</div><div class="card-body" style="font-size:13px;">— "I'm not a tech person. Here's how I use AI to run my small business anyway"<br><br>— "The three AI tools every local business owner should try first (plain English)"<br><br>— "You don't need to learn to code. You need to learn to ask better questions"</div></div>
+      <div class="card"><div class="card-title">Pillar 3 · The business of joy</div><div class="card-body" style="font-size:13px;">— "Why parents don't buy balloons — they buy the memory of their kid's face"<br><br>— "10 years of events taught me this one thing about what people actually want"<br><br>— "How Zippy went from hourly gigs to experience packages (and why it changed everything)"</div></div>
+    </div>
+  </div>
+
+  <!-- MONETIZATION -->
+  <div class="section reveal">
+    <div class="section-label">Monetization paths</div>
+    <div class="grid3 stagger">
+      <div class="card"><div class="card-title">Path 1 · Highest probability</div><div style="margin-bottom:.5rem;"><span class="badge b-teal">$80K–$120K/yr</span></div><div class="card-body">Premium Zippy experience packages at $1,495–$3,995. Foam and Bubble Experiences as the flagship. School partnerships as recurring annual clients. First action: repackage three existing offers this week.</div></div>
+      <div class="card"><div class="card-title">Path 2 · Highest ceiling</div><div style="margin-bottom:.5rem;"><span class="badge b-purple">$50K–$200K/yr</span></div><div class="card-body">AI consulting and workshops for small business owners and adults 50+. 10 clients at $500/month = $60K recurring. Corporate workshops at $2,500–$5,000 each. First action: run one free pilot workshop in the next 30 days.</div></div>
+      <div class="card"><div class="card-title">Path 3 · Most aligned with values</div><div style="margin-bottom:.5rem;"><span class="badge b-coral">Legacy play</span></div><div class="card-body">A community program or course helping veterans and adults 50+ navigate AI and reinvention. The children's book, the Army stories, the memoir — work that outlasts any single event. First action: write the mission statement today.</div></div>
+    </div>
+  </div>
+
+  <!-- AI EMPLOYEES -->
+  <div class="section reveal">
+    <div class="section-label">Your top 3 AI employees to build first</div>
+    <div class="grid3 stagger">
+      <div class="card"><div class="card-title">1 · AI Marketing Employee</div><div class="card-body">Creates content for both Zippy lanes — event promotion AND reinvention/AI education posts. Feeds your three content pillars weekly. Most aligned with your Ikigai because it amplifies your voice at scale without replacing your humanity.</div></div>
+      <div class="card"><div class="card-title">2 · AI Sales Employee</div><div class="card-body">Handles inquiry follow-up, quote generation, and booking nurture for Zippy events. Frees you to focus on the consulting and workshop lane. Solves your biggest current weakness: lead flow predictability.</div></div>
+      <div class="card"><div class="card-title">3 · AI CEO Brain</div><div class="card-body">Weekly business review, priority setting, financial tracking, and growth decision support. Gives you the strategic clarity you naturally crave without the spreadsheet drudgery you hate. Helps you stay focused on the one thing.</div></div>
+    </div>
+  </div>
+
+  <!-- ORBIT -->
+  <div class="section reveal">
+    <div class="section-label">Your 5-person orbit</div>
+    <div class="grid2 stagger">
+      <div class="card"><div class="card-title">The mentor</div><div class="card-body">Someone 5–10 years ahead who built a consulting or education business from a service business. Look in your AI bootcamp cohort or veteran entrepreneur networks.</div></div>
+      <div class="card"><div class="card-title">The peer</div><div class="card-body">Another small business owner in Phoenix who is also learning AI and navigating the same shift. You'll teach each other more than any course will.</div></div>
+      <div class="card"><div class="card-title">The hire</div><div class="card-body">A part-time assistant or AI-savvy college student who handles the admin, follow-up, and scheduling that drains your energy and steals time from the work only you can do.</div></div>
+      <div class="card"><div class="card-title">The partner</div><div class="card-body">A complementary business — a photographer, DJ, or event planner — who can bundle with Zippy and send referrals both directions. Look in your existing school and HOA relationships first.</div></div>
+      <div class="card"><div class="card-title">The audience</div><div class="card-body">Small business owners and adults 50+ in the Phoenix metro who are quietly terrified of being left behind by AI. They're in every chamber of commerce, HOA meeting, and library program in Gilbert right now.</div></div>
+    </div>
+  </div>
+
+  <!-- ENERGY MAP -->
+  <div class="section reveal">
+    <div class="section-label">Your energy map</div>
+    <div class="grid2 stagger">
+      <div class="card energy-feed"><div class="card-title" style="color:var(--teal-800);">What feeds you</div><div class="card-body" style="font-size:13px;margin-top:.5rem;">— Helping someone move from confused to clear in real time<br><br>— Building something new — a system, an experience, an idea — from scratch<br><br>— Being in a room where you can feel the energy shift because of what you brought</div></div>
+      <div class="card energy-drain"><div class="card-title" style="color:var(--coral-800);">What drains you</div><div class="card-body" style="font-size:13px;margin-top:.5rem;">— Chasing payments and managing billing problems for people who undervalue the work<br><br>— Doing purely transactional work with no human connection or creative problem-solving<br><br>— Operating without a clear direction or strategy — motion without momentum</div></div>
+    </div>
+  </div>
+
+  <!-- WHAT TO STOP -->
+  <div class="section reveal">
+    <div class="section-label">What to stop doing</div>
+    <div class="card">
+      <div class="action-row"><div class="action-dot red"></div><div class="action-text">Pricing by the hour instead of by the outcome — it commoditizes work that deserves premium positioning.</div></div>
+      <div class="action-row"><div class="action-dot red"></div><div class="action-text">Saying yes to low-ticket single-service bookings that don't move either business lane forward.</div></div>
+      <div class="action-row"><div class="action-dot red"></div><div class="action-text">Underestimating how much your decade of experience and story are worth to someone who's just starting to feel left behind.</div></div>
+      <div class="action-row"><div class="action-dot red"></div><div class="action-text">Waiting until you feel like an "expert" in AI before helping others — you only need to be one chapter ahead.</div></div>
+      <div class="action-row"><div class="action-dot red"></div><div class="action-text">Keeping the AI knowledge, the business wisdom, and the reinvention story inside your head instead of building an audience around it.</div></div>
+    </div>
+  </div>
+
+  <!-- 12-MONTH -->
+  <div class="section reveal">
+    <div class="section-label">12-month horizon</div>
+    <div class="card"><div class="horizon">
+      <p>It's a Tuesday morning in June 2027. You wake up at 7am in Gilbert and there's no alarm — you set one anyway out of habit. Coffee on the porch, and you check your phone to find two new event inquiries handled overnight by your AI Sales Employee, one Foam Experience booking confirmed at $1,795, and three replies from small business owners who saw your Facebook post about AI and want to know about your workshop series.</p>
+      <p>At 10am you're at a Gilbert library running your monthly "AI for Your Business" session — 22 people in the room, mostly owners over 50, a couple of veterans in career transition. Someone says "I didn't think I could do this" and by the end they're building their first automated email follow-up sequence. You feel what you've always felt in these moments: this is the work.</p>
+      <p>Zippy Entertainment is doing $110K this year. The consulting and workshop lane is on pace to add another $40K. You've told your Army stories in three different venues. The children's book manuscript is done. You're not chasing anything — you're building something, and it's very clearly yours.</p>
+    </div></div>
+  </div>
+
+  <!-- 5-YEAR -->
+  <div class="section reveal">
+    <div class="section-label">5-year horizon</div>
+    <div class="card"><div class="horizon">
+      <p>By 2031, the bridge you've been building your whole life is fully visible. Zippy Entertainment runs with a team of trained entertainers and a strong AI-powered operations system — it generates strong revenue with far less of your daily energy. The second lane — guiding small business owners, veterans, and adults navigating AI and reinvention — has become the work people know you for outside Arizona.</p>
+      <p>The story you've lived — soldier, data analyst, entrepreneur, widower, learner, guide — is no longer just your history. It's the curriculum. And the people who needed someone to tell them it wasn't too late found you. That's the legacy that lasts longer than any event.</p>
+    </div></div>
+  </div>
+
+  <!-- PULL QUOTES -->
+  <div class="section reveal">
+    <div class="section-label">Pull quotes — from your own words</div>
+    <div class="stagger">
+      <div class="quote-card"><div class="quote-text">I start with a simple question and two hours later I'm still digging deeper.</div><div class="quote-attr">— Zippy · June 13, 2026 · on what makes time disappear</div></div>
+      <div class="quote-card"><div class="quote-text">Good people are being left behind because information, technology, and opportunity are not being explained in a way they can actually use.</div><div class="quote-attr">— Zippy · June 13, 2026 · on what makes him angry</div></div>
+      <div class="quote-card"><div class="quote-text">If money disappeared tomorrow, I'd still spend time helping people, learning new things, building projects, creating experiences, and sharing what I've learned.</div><div class="quote-attr">— Zippy · June 13, 2026 · on what a free Tuesday looks like</div></div>
+    </div>
+  </div>
+
+  <!-- MANTRA -->
+  <div class="section reveal">
+    <div class="section-label">Daily mantra</div>
+    <div class="card mantra-card">
+      <div class="mantra-line">I build <span>bridges</span> — not barriers.</div>
+      <div class="mantra-line">I am always <span>one chapter ahead</span> of who I'm helping.</div>
+      <div class="mantra-line">My story is the <span>proof</span> that it's not too late.</div>
+    </div>
+  </div>
+
+  <!-- BOOKS -->
+  <div class="section reveal">
+    <div class="section-label">3 books · 3 podcasts curated for you</div>
+    <div class="grid2 stagger">
+      <div class="card"><div class="card-title">The Go-Giver · Bob Burg</div><div class="card-body">The book that maps your natural wiring into a business philosophy. You already live the principles — reading it will help you charge accordingly.</div></div>
+      <div class="card"><div class="card-title">What Got You Here Won't Get You There · Marshall Goldsmith</div><div class="card-body">For the Bridge Builder moving from service provider to trusted guide. Identifies the subtle habits that cap growth at exactly the moment success arrives.</div></div>
+      <div class="card"><div class="card-title">The Art of Possibility · Rosamund &amp; Benjamin Zander</div><div class="card-body">Written for someone who creates possibility for others for a living. The "leading from any chair" chapter will reframe how you think about your role in every room.</div></div>
+      <div class="card"><div class="card-title">How I Built This · Guy Raz</div><div class="card-body">Stories of founders who built something real from nothing. Your Zippy story belongs on this podcast. Listen first to see why.</div></div>
+      <div class="card"><div class="card-title">The Tim Ferriss Show</div><div class="card-body">For the systems-thinker who wants to find the 20% that drives 80% of results. Guests who've reinvented themselves at every stage of life.</div></div>
+      <div class="card"><div class="card-title">Entrepreneurs on Fire · John Lee Dumas</div><div class="card-body">Daily short episodes from real small business owners — exactly the people you're positioned to serve.</div></div>
+    </div>
+  </div>
+
+  <!-- NEXT STEPS -->
+  <div class="section reveal">
+    <div class="section-label">Closing · next steps</div>
+    <div class="card">
+      <div class="next-row"><div class="next-label">Today</div><div class="next-text">Write your niche test phrase on a card. Say it out loud three times. Then send it to one person who knows your work and ask if it sounds like you.</div></div>
+      <div class="next-row"><div class="next-label">This week</div><div class="next-text">Repackage one existing Zippy offer as an experience bundle at a premium price. And reach out to one library or HOA about hosting an AI workshop.</div></div>
+      <div class="next-row"><div class="next-label">This month</div><div class="next-text">Run the workshop. Get three testimonials. Post one piece of content from Pillar 1 or Pillar 2. Let people see the guide, not just the entertainer.</div></div>
+    </div>
+  </div>
+
+  <div class="closing reveal">Your Ikigai is your compass.<span class="pulse"></span><br>When in doubt, return to this page.</div>
+
+  <div class="print-bar" style="margin-top:2rem;">
+    <button class="print-btn" onclick="window.print()">⬇ Print or Save as PDF</button>
+  </div>
+
+</div>
+
+<script>
+  /* scroll reveals */
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, .stagger').forEach(el => obs.observe(el));
+
+  /* interactive Ikigai circles */
+  const DATA = {
+    love:  { title:"What you love", body:"The activities that make time disappear — the work you'd do even if no one paid you.", chips:["Creating joy","Organizing experiences","Solving problems","Helping people move forward","Learning AI","Building systems","Storytelling","Entertaining"] },
+    good:  { title:"What you're good at", body:"Your unfair advantages — the things easy for you that others find hard.", chips:["Building trust fast","Translating complexity","Creating positive energy","Systems thinking","Human connection","Problem solving","Simplifying the overwhelming"] },
+    world: { title:"What the world needs", body:"The problems that make you angry and the people suffering with no good solution.", chips:["AI translation for everyday people","Guides for adults 50+","Help for small business owners","Veteran purpose frameworks","Experience over transactions"] },
+    paid:  { title:"What you can be paid for", body:"Where money already changes hands — proven demand you can capture.", chips:["Event experiences","School packages","AI consulting","Small business guidance","Workshops","Premium experience bundles","Community education"] }
+  };
+  const DEFAULT = { title:"Tap a circle to explore your four strengths", body:"Each circle holds one part of your Ikigai. Click one to highlight it and see the strengths inside. Move your cursor away — or tap the center — to reset.", chips:[] };
+
+  const wrap   = document.getElementById('ikWrap');
+  const panel  = document.getElementById('ikPanel');
+  const titleE = document.getElementById('ikTitle');
+  const bodyE  = document.getElementById('ikBody');
+  const chipsE = document.getElementById('ikChips');
+  const circles= [...document.querySelectorAll('.ik-circle')];
+  let locked = null;
+
+  function render(mode){
+    const d = mode ? DATA[mode] : DEFAULT;
+    panel.className = 'ik-panel' + (mode ? ' mode-'+mode : '');
+    titleE.textContent = d.title;
+    bodyE.textContent  = d.body;
+    chipsE.innerHTML = d.chips.map(c => `<span class="ik-chip">${c}</span>`).join('');
+  }
+  function activate(mode){
+    wrap.classList.add('has-active');
+    circles.forEach(c => c.classList.toggle('active', c.dataset.mode === mode));
+    render(mode);
+  }
+  function reset(){
+    locked = null;
+    wrap.classList.remove('has-active');
+    circles.forEach(c => c.classList.remove('active'));
+    render(null);
+  }
+
+  circles.forEach(c => {
+    const mode = c.dataset.mode;
+    c.addEventListener('mouseenter', () => { if(!locked) activate(mode); });
+    c.addEventListener('mouseleave', () => { if(!locked) reset(); });
+    c.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if(locked === mode){ reset(); } else { locked = mode; activate(mode); }
+    });
+    c.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if(locked===mode){reset();}else{locked=mode;activate(mode);} }
+    });
+  });
+  /* tapping the stage / center area resets */
+  document.getElementById('ikSvg').addEventListener('click', (e) => {
+    if(!e.target.closest('.ik-circle')) reset();
+  });
+  render(null);
+</script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRO Weekly Prospects · Purely Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#E8294C; --primary-light:#F5607A;
+    --black:#0A0A0A; --ink:#15151A; --white:#FFFFFF; --off-white:#F8F7F5;
+    --gray:#E4E3E0; --gray-text:#5b5b62; --gray-light:#F2F1EE;
+    --good:#16A34A; --warn:#D97706; --bad:#DC2626;
+    --r-md:14px; --r-lg:22px; --pill:9999px;
+    --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+    --grad:linear-gradient(135deg, color-mix(in srgb,var(--primary) 78%, #000) 0%, var(--primary) 48%, var(--primary-light) 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Rethink Sans',sans-serif;background:radial-gradient(80% 60% at 96% -12%, color-mix(in srgb,var(--primary) 14%, transparent), transparent 60%), radial-gradient(60% 50% at 0% 6%, color-mix(in srgb,var(--primary-light) 10%, transparent), transparent 55%), var(--off-white);background-attachment:fixed;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .doc{max-width:860px;margin:0 auto;padding:34px 22px 70px;}
+  .ohead{border-radius:var(--r-md);padding:26px 28px;margin-bottom:22px;color:#fff;background:var(--grad);box-shadow:0 16px 42px color-mix(in srgb,var(--primary) 30%, transparent);position:relative;overflow:hidden;}
+  .ohead::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10);top:-120px;right:-60px;pointer-events:none;}
+  .ohead .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;font-weight:600;}
+  .ohead h1{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:-.02em;margin:5px 0 3px;}
+  .ohead .d{font-size:13px;opacity:.85;}
+  .sec{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-text);font-weight:700;margin:24px 0 12px;}
+  .card{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;border-left:4px solid var(--primary);}
+  .card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);margin-bottom:10px;}
+  .row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:14px;border-bottom:1px solid var(--gray-light);}
+  .row:last-child{border-bottom:none;}
+  .tagi{font-size:11px;font-weight:700;padding:2px 9px;border-radius:var(--pill);white-space:nowrap;flex-shrink:0;}
+  .t-red{background:#fdecec;color:var(--bad);} .t-amb{background:#fdf1de;color:var(--warn);}
+  .t-grey{background:var(--gray-light);color:var(--gray-text);} .t-grn{background:#e7f6ee;color:var(--good);} .t-blue{background:#e6f0fc;color:#1E6FE0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .stat{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;position:relative;overflow:hidden;}
+  .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+  .stat .l{font-size:12px;color:var(--gray-text);}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .pcard{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:16px 18px;margin-bottom:14px;}
+  .pcard .ph{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+  .pcard .nm{font-weight:700;font-size:15px;} .pcard .rl{font-size:12px;color:var(--gray-text);}
+  .pcard .sig{font-size:13px;color:var(--gray-text);margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--gray-light);}
+  .pcard .dm{font-size:13px;background:var(--gray-light);border-radius:10px;padding:10px 12px;margin:8px 0;line-height:1.6;}
+  .pcard .score-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .seq{background:#fff;border:1px solid var(--gray);border-radius:var(--r-md);box-shadow:var(--sh);padding:18px 20px;margin-bottom:14px;}
+  .seq h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-text);margin-bottom:12px;}
+  .msg{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--gray-light);}
+  .msg:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .msg-label{font-size:11px;font-weight:700;color:var(--primary);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+  .msg-timing{font-size:11px;color:var(--gray-text);margin-bottom:6px;}
+  .msg-body{font-size:13px;line-height:1.65;background:var(--gray-light);border-radius:8px;padding:10px 12px;}
+  .flag{background:#fdf1de;border:1px solid #f59e0b33;border-radius:var(--r-md);padding:12px 16px;font-size:13px;color:var(--warn);margin-bottom:14px;}
+  .note{background:linear-gradient(135deg, var(--ink) 0%, color-mix(in srgb,var(--primary) 26%, var(--ink)) 100%);color:#fff;border-radius:var(--r-md);padding:18px 22px;font-size:15px;margin-top:6px;box-shadow:0 14px 36px rgba(0,0,0,.16);}
+  .note b{color:var(--primary-light);}
+  footer{text-align:center;padding:30px 22px 10px;color:var(--gray-text);font-size:13px;}
+  footer b{color:var(--ink);}
+  @media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="ohead">
+    <div class="k">CRO · Weekly prospect pack</div>
+    <h1>10 matched. 3 hot.</h1>
+    <div class="d">Friday, 26 June 2026 · Sourced from your ICP · DMs drafted, nothing sent</div>
+  </div>
+
+  <div class="grid3">
+    <div class="stat"><div class="l">Prospects</div><div class="n"><span class="count" data-to="10">0</span></div></div>
+    <div class="stat"><div class="l">Hot</div><div class="n" style="color:var(--good)"><span class="count" data-to="3">0</span></div></div>
+    <div class="stat"><div class="l">DMs drafted</div><div class="n"><span class="count" data-to="10">0</span></div></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ HOT PROSPECTS ═══════ -->
+  <div class="sec">Hot prospects · open these first</div>
+
+  <!-- PROSPECT 1: Wayne Gavril -->
+  <div class="pcard">
+    <div class="ph">
+      <div>
+        <div class="nm">Wayne Gavril</div>
+        <div class="rl">Event Program Manager · City of Tempe</div>
+      </div>
+      <span class="tagi t-grn" style="margin-left:auto">hot</span>
+    </div>
+    <div class="sig">Signal: 20 years running large-scale public events for the City of Tempe. Institutional buyer with recurring annual event needs and a budget that doesn't come from a personal wallet. Exactly the relationship that becomes a long-term contract. Fit: 8/10 · Style: Driver/Amiable · Temperature: Cold</div>
+    <div style="font-size:12px;color:var(--gray-text);margin-bottom:4px;">Opener strategy: Authority Flip. Lead with Zippy's institutional credibility, not a pitch. He's seen every vendor type in 20 years. Position as a peer who thinks about events the same way he does.</div>
+    <div class="dm">Hi Wayne, 20 years running Tempe's public events means you've seen every vendor type come and go. I work with city and HOA event teams across the Phoenix metro on large-group engagement. Foam and bubble experiences that keep 200-plus families active through the whole event, not just the first hour. Would love to connect with someone who's seen it all.</div>
+    <div class="score-row">
+      <span class="tagi t-grn">Fit 8/10</span>
+      <span class="tagi t-blue">Driver / Amiable</span>
+      <span class="tagi t-grey">Cold</span>
+      <a href="https://www.linkedin.com/in/ACwAADIl2k8BOZKWiBiPyDyWfgSBffxE_2B7Er4" target="_blank" style="font-size:11px;color:var(--primary);font-weight:700;margin-left:auto;text-decoration:none;">View on LinkedIn</a>
+    </div>
+  </div>
+
+  <!-- PROSPECT 2: Nicole W. -->
+  <div class="pcard">
+    <div class="ph">
+      <div>
+        <div class="nm">Nicole W.</div>
+        <div class="rl">Community Engagement Manager · Make-A-Wish Arizona</div>
+      </div>
+      <span class="tagi t-grn" style="margin-left:auto">hot</span>
+    </div>
+    <div class="sig">Signal: Manages 500-plus volunteers and coordinates community events for a mission-driven Arizona nonprofit. Family-focused audience, recurring event calendar, high emotional stakes — organizers here feel the weight of getting it right. Fit: 7/10 · Style: Expressive/Amiable · Temperature: Warm (Premium LinkedIn)</div>
+    <div style="font-size:12px;color:var(--gray-text);margin-bottom:4px;">Opener strategy: Peer Opener. Both are in the business of creating meaningful experiences for families. Lead with genuine recognition of the coordination challenge, not a product.</div>
+    <div class="dm">Hi Nicole, coordinating 500-plus volunteers while keeping community events meaningful is a real logistical challenge. I help Arizona nonprofits and community organizations create large-group engagement experiences that take the pressure off the organizer on event day. Connecting with people doing serious community work in Phoenix. Great to meet you.</div>
+    <div class="score-row">
+      <span class="tagi t-grn">Fit 7/10</span>
+      <span class="tagi t-blue">Expressive / Amiable</span>
+      <span class="tagi t-amb">Warm</span>
+      <a href="https://www.linkedin.com/in/ACwAACjU-LsB62vvg2x1Wa4I5Uw0IscstkYf9Hs" target="_blank" style="font-size:11px;color:var(--primary);font-weight:700;margin-left:auto;text-decoration:none;">View on LinkedIn</a>
+    </div>
+  </div>
+
+  <!-- PROSPECT 3: Carrera Christman -->
+  <div class="pcard">
+    <div class="ph">
+      <div>
+        <div class="nm">Carrera Christman</div>
+        <div class="rl">Advocacy &amp; Community Engagement Manager · Arizona Bleeding Disorders</div>
+      </div>
+      <span class="tagi t-grn" style="margin-left:auto">hot</span>
+    </div>
+    <div class="sig">Signal: New to current role (January 2026). Runs youth leadership programs, statewide community events, and multi-channel fundraising campaigns. Six months in means she is actively planning events to build her mark. Timing is right. Fit: 7/10 · Style: Expressive · Temperature: Warm</div>
+    <div style="font-size:12px;color:var(--gray-text);margin-bottom:4px;">Opener strategy: Peer Opener + Timing Signal. Reference the OWN IT! program specifically. Only someone who read her profile would know that name. That specificity earns the read.</div>
+    <div class="dm">Hi Carrera, just came across your work building OWN IT! for teens at Arizona Bleeding Disorders. Designing a year-round engagement framework while managing statewide advocacy at the same time is a real balancing act. I create large-group interactive experiences for community events across Arizona. Connecting with people doing serious community work in Chandler. Great to meet you.</div>
+    <div class="score-row">
+      <span class="tagi t-grn">Fit 7/10</span>
+      <span class="tagi t-blue">Expressive</span>
+      <span class="tagi t-amb">Warm</span>
+      <a href="https://www.linkedin.com/in/ACwAACfXUGoBYC0Se1J4gtiqzvOC5PGWmzQbzMk" target="_blank" style="font-size:11px;color:var(--primary);font-weight:700;margin-left:auto;text-decoration:none;">View on LinkedIn</a>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ FULL SEQUENCES (TOP 3) ═══════ -->
+  <div class="sec">Full 5-message sequences · hot prospects</div>
+
+  <!-- SEQUENCE: Wayne Gavril -->
+  <div class="seq">
+    <h4>Wayne Gavril · City of Tempe · Full sequence</h4>
+    <div class="msg">
+      <div class="msg-label">Message 1 · Connection request</div>
+      <div class="msg-timing">Day 0 · 300 chars max · one job: get accepted</div>
+      <div class="msg-body">Hi Wayne, 20 years running Tempe's public events means you've seen every vendor type come and go. I work with city and HOA event teams across the Phoenix metro on large-group engagement. Foam and bubble experiences that keep 200-plus families active through the whole event, not just the first hour. Would love to connect.</div>
+    </div>
+    <div class="msg">
+      <div class="msg-label">Message 2 · Icebreaker</div>
+      <div class="msg-timing">Day 1 after acceptance · zero pitch · one open question</div>
+      <div class="msg-body">Thanks for connecting, Wayne. 20 years at the City of Tempe is a track record most event vendors can only hope to earn. I'm curious about something. In your experience running public city events, what's the hardest part to hand off to outside vendors and actually trust they'll handle it without you managing them?</div>
+    </div>
+    <div class="msg">
+      <div class="msg-label">Message 3 · Value-add follow-up</div>
+      <div class="msg-timing">Day 3 if no reply · fresh angle · low-effort question</div>
+      <div class="msg-body">One thing I've noticed with large city and HOA events in Arizona is that the activities that look great on paper often create the worst crowd flow. Long lines, kids disengaging after 20 minutes, parents doing laps looking for something to do. The events that work have one thing in common: everyone is active at the same time, not waiting. Does that match what you see on the ground at Tempe events?</div>
+    </div>
+    <div class="msg">
+      <div class="msg-label">Message 4 · The Pivot</div>
+      <div class="msg-timing">Day 6-7 if no reply · completely different angle · under 3 sentences</div>
+      <div class="msg-body">Different question, Wayne. Do you plan your family-oriented city events a season out, or are most vendor decisions made closer to the date? Just trying to understand how Tempe's calendar works.</div>
+    </div>
+    <div class="msg">
+      <div class="msg-label">Message 5 · Clean Exit</div>
+      <div class="msg-timing">Day 12-14 if no reply · close the loop with warmth · leave door open</div>
+      <div class="msg-body">I'll leave it here, Wayne. If Zippy Entertainment ever fits into a Tempe event, I'd genuinely enjoy the conversation. 20 years of institutional event experience is the kind of thing I learn from, not sell to. If the timing ever shifts, you know where to find me.</div>
+    </div>
+  </div>
+
+  <!-- SEQUENCE: Nicole W. -->
+  <div class="seq">
+    <h4>Nicole W. · Make-A-Wish Arizona · Full sequence</h4>
+    <div class="msg">
+      <div class="msg-label">Message 1 · Connection request</div>
+      <div class="msg-timing">Day 0 · 300 chars max</div>
+      <div class="msg-body">Hi Nicole, coordinating 500-plus volunteers while keeping community events meaningful is a real logistical challenge. I help Arizona nonprofits create large-group engagement experiences that take the pressure off the organizer on event day. Connecting with people doing serious community work in Phoenix. Great to meet you.</div>
+    </div>
+    <div class="msg">
+      <div class="msg-label">Message 2 · Icebreaker</div>
+      <div class="msg-timing">Day 1 after acceptance</div>
+      <div class="msg-body">Thanks for connecting, Nicole. The work at Make-A-Wish is the kind of event coordination where the stakes are genuinely high. I'm curious, when you're planning a large family event for Make-A-Wish, what's the piece that keeps you up the night before?</div>
+    </div>
+    <div class="msg">
+      <div class="msg-label">Message 3 · Value-add follow-up</div>
+      <div class="msg-timing">Day 3 if no reply</div>
+      <div class="msg-body">One thing I've seen at family-focused Arizona events: the entertainment that looks impressive in a vendor pitch is often the thing that creates a line of 50 kids and a crowd of bored parents watching. What actually keeps families together and engaged through the whole event is something that gets everyone active at the same time, not one at a time. Is engagement throughput something you think about when you're planning?</div>
+    </div>
+    <div class="msg">
+      <div class="msg-label">Message 4 · The Pivot</div>
+      <div class="msg-timing">Day 6-7 if no reply</div>
+      <div class="msg-body">Different direction, Nicole. Does Make-A-Wish Arizona run volunteer appreciation events or family celebration days alongside the wish-granting work? Just curious how the event calendar looks for your team.</div>
+    </div>
+    <div class="msg">
+      <div class="msg-label">Message 5 · Clean Exit</div>
+      <div class="msg-timing">Day 12-14 if no reply</div>
+      <div class="msg-body">I'll leave it here, Nicole. The work you're doing at Make-A-Wish is the real thing, and I didn't want to overcrowd your inbox. If Zippy Entertainment ever fits into a community event you're planning, I'd love to be part of it. Door's always open.</div>
+    </div>
+  </div>
+
+  <!-- SEQUENCE: Carrera Christman -->
+  <div class="seq">
+    <h4>Carrera Christman · Arizona Bleeding Disorders · Full sequence</h4>
+    <div class="msg">
+      <div class="msg-label">Message 1 · Connection request</div>
+      <div class="msg-timing">Day 0 · 300 chars max</div>
+      <div class="msg-body">Hi Carrera, just came across your work building OWN IT! for teens at Arizona Bleeding Disorders. Designing a year-round engagement framework while managing statewide advocacy is a real balancing act. I create large-group interactive experiences for community events across Arizona. Connecting with serious community builders in Chandler. Great to meet you.</div>
+    </div>
+    <div class="msg">
+      <div class="msg-label">Message 2 · Icebreaker</div>
+      <div class="msg-timing">Day 1 after acceptance</div>
+      <div class="msg-body">Thanks for connecting, Carrera. You're six months into this role and already running a youth leadership pipeline alongside statewide advocacy. That's a lot of moving pieces at once. What's the biggest event you're planning for the bleeding disorders community this year?</div>
+    </div>
+    <div class="msg">
+      <div class="msg-label">Message 3 · Value-add follow-up</div>
+      <div class="msg-timing">Day 3 if no reply</div>
+      <div class="msg-body">Something I've learned running events for community organizations in Arizona: youth engagement is different from adult engagement. Kids disengage fast when they're watching rather than doing. The events that stick in memory are the ones where kids are active from the moment they arrive. For a program like OWN IT!, that kind of energy carries into the leadership content that follows. Is active engagement something you build into your event design?</div>
+    </div>
+    <div class="msg">
+      <div class="msg-label">Message 4 · The Pivot</div>
+      <div class="msg-timing">Day 6-7 if no reply</div>
+      <div class="msg-body">Different question, Carrera. Does Arizona Bleeding Disorders run any community family events, fundraisers, or awareness days where outside entertainment vendors typically get involved? Trying to understand how your event calendar is structured.</div>
+    </div>
+    <div class="msg">
+      <div class="msg-label">Message 5 · Clean Exit</div>
+      <div class="msg-timing">Day 12-14 if no reply</div>
+      <div class="msg-body">I'll leave it here, Carrera. The work you're building at Arizona Bleeding Disorders is the kind of community programming that takes real commitment, and I don't want to be another thing in your inbox. If an event comes up where high-energy family engagement would help, I'd love to be part of it. Door is open whenever the timing is right.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ WARM PROSPECTS ═══════ -->
+  <div class="sec">Warm prospects</div>
+
+  <div class="grid2">
+    <!-- Brianna Mullavey -->
+    <div class="pcard">
+      <div class="ph">
+        <div>
+          <div class="nm">Brianna Mullavey</div>
+          <div class="rl">Event Manager · Arizona Wilderness Brewing</div>
+        </div>
+        <span class="tagi t-amb" style="margin-left:auto">warm</span>
+      </div>
+      <div class="sig">Signal: 7 years running high-volume community-focused events at a beloved Arizona brand. Could book Zippy for client appreciation days or refer to corporate clients. Fit: 6/10</div>
+      <div class="dm">Hi Brianna, 7 years running events at Arizona Wilderness is a serious track record. I create large-group interactive experiences for Arizona events, foam and bubble activations that keep crowds engaged through the whole event, not just the opener. Connecting with event pros who care about the guest experience. Good to meet you.</div>
+      <div class="score-row">
+        <span class="tagi t-blue">Fit 6/10</span>
+        <span class="tagi t-grey">Expressive / Amiable</span>
+        <a href="https://www.linkedin.com/in/ACwAACec9GkBKHIBbR3VWufYbcE9t4UbGak7oBs" target="_blank" style="font-size:11px;color:var(--primary);font-weight:700;margin-left:auto;text-decoration:none;">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Megan Snow -->
+    <div class="pcard">
+      <div class="ph">
+        <div>
+          <div class="nm">Megan Snow</div>
+          <div class="rl">Program Director · Arizona Community Theatrical Company</div>
+        </div>
+        <span class="tagi t-amb" style="margin-left:auto">warm</span>
+      </div>
+      <div class="sig">Signal: 14 years coordinating 40-plus performers and large community productions. Understands crowd management and large-audience logistics from the inside. Fit: 6/10</div>
+      <div class="dm">Hi Megan, 14 years directing productions with 40-plus performers at Arizona Community Theatrical is serious operational experience. I create large-group interactive experiences for community events across Arizona, the kind of engagement that keeps families active, not just watching. Good to connect.</div>
+      <div class="score-row">
+        <span class="tagi t-blue">Fit 6/10</span>
+        <span class="tagi t-grey">Expressive</span>
+        <a href="https://www.linkedin.com/in/ACwAAGX14ZQBivWCrLaz3mABuXNKHqLPd4pqvJg" target="_blank" style="font-size:11px;color:var(--primary);font-weight:700;margin-left:auto;text-decoration:none;">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Kim Jennings -->
+    <div class="pcard">
+      <div class="ph">
+        <div>
+          <div class="nm">Kim Jennings</div>
+          <div class="rl">Senior Event Manager · Nuvei</div>
+        </div>
+        <span class="tagi t-amb" style="margin-left:auto">warm</span>
+      </div>
+      <div class="sig">Signal: Handles large-scale corporate event programs at a fintech company. High bar for logistics and vendor reliability. Could book Zippy for company family events or client picnics. Fit: 5/10</div>
+      <div class="dm">Hi Kim, managing large-scale event programs at a payments company means the logistics bar is high. Every vendor either adds confidence or adds chaos. I work with Arizona corporate teams on engagement activations for company family events and client celebrations. Connecting with event professionals in the Phoenix area. Good to meet you.</div>
+      <div class="score-row">
+        <span class="tagi t-blue">Fit 5/10</span>
+        <span class="tagi t-grey">Analytical / Driver</span>
+        <a href="https://www.linkedin.com/in/ACwAAAAul5sBY3QAA0LMe8eYMlYPE9W_nTAZTRI" target="_blank" style="font-size:11px;color:var(--primary);font-weight:700;margin-left:auto;text-decoration:none;">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Brenda Peralta -->
+    <div class="pcard">
+      <div class="ph">
+        <div>
+          <div class="nm">Brenda Peralta</div>
+          <div class="rl">Program Coordinator · Valle del Sol</div>
+        </div>
+        <span class="tagi t-amb" style="margin-left:auto">warm</span>
+      </div>
+      <div class="sig">Signal: Coordinates community events for the Hispanic Leadership Institute, represents the organization at public functions. Arizona-based nonprofit with a community-engagement mission. Fit: 5/10</div>
+      <div class="dm">Hi Brenda, supporting the Hispanic Leadership Institute while coordinating community outreach and public events is real multi-tasking. I work with Arizona nonprofits on large-group engagement for their public events. Connecting with people doing community-centered work in Phoenix. Great to meet you.</div>
+      <div class="score-row">
+        <span class="tagi t-blue">Fit 5/10</span>
+        <span class="tagi t-grey">Expressive</span>
+        <a href="https://www.linkedin.com/in/ACwAADRQEtYB0LgtDqLsTAc0nxCGV5_Ztc42E54" target="_blank" style="font-size:11px;color:var(--primary);font-weight:700;margin-left:auto;text-decoration:none;">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Erica Martinez -->
+    <div class="pcard">
+      <div class="ph">
+        <div>
+          <div class="nm">Erica Martinez</div>
+          <div class="rl">Sales &amp; Service Program Coordinator, VP · National Bank of Arizona</div>
+        </div>
+        <span class="tagi t-amb" style="margin-left:auto">warm</span>
+      </div>
+      <div class="sig">Signal: VP level, 11-plus years at the same institution. Banks run customer appreciation events and employee family days. The long tenure signals she is a trusted decision-maker, not a gatekeeper. Fit: 5/10</div>
+      <div class="dm">Hi Erica, 11 years building programs at National Bank of Arizona means you're the person people actually call when an event needs to work. I help Arizona organizations create large-group engagement experiences for employee and community events. Good to connect with someone who's built that kind of institutional trust.</div>
+      <div class="score-row">
+        <span class="tagi t-blue">Fit 5/10</span>
+        <span class="tagi t-grey">Driver / Analytical</span>
+        <a href="https://www.linkedin.com/in/ACwAACaozTgBdykQzhyVKcMbfROKWAEgWvrZWhw" target="_blank" style="font-size:11px;color:var(--primary);font-weight:700;margin-left:auto;text-decoration:none;">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Wayne Gavril placeholder for grid balance intentionally left — grid is odd so next card fills -->
+    <!-- Low-fit flagged prospects -->
+  </div>
+
+  <!-- ═══════════════════════════════════════ LOW FIT FLAGGED ═══════ -->
+  <div class="sec">Low fit · confirm before messaging</div>
+
+  <div class="flag">These two prospects scored 4/10 on ICP fit. Their roles are adjacent but not primary Zippy buyers. Review before sending a connection request. If you have a specific reason they are relevant (an upcoming event type you know about), go ahead. Otherwise, deprioritise and focus on the hot and warm list first.</div>
+
+  <div class="grid2">
+    <!-- Jen Walker -->
+    <div class="pcard">
+      <div class="ph">
+        <div>
+          <div class="nm">Jen Walker</div>
+          <div class="rl">Event Marketing Manager · Strive Compounding Pharmacy</div>
+        </div>
+        <span class="tagi t-red" style="margin-left:auto">low fit</span>
+      </div>
+      <div class="sig">New to role (March 2026). Healthcare company marketing events. Could be patient appreciation days or employee events. Fit: 4/10</div>
+      <div class="dm">Hi Jen, marketing events for a healthcare company that's growing fast is a unique challenge. You're building brand presence while keeping it patient-centered at the same time. I work with Arizona companies on engagement activations for community and employee events. Connecting with marketing-minded event folks in Phoenix.</div>
+      <div class="score-row">
+        <span class="tagi t-red">Fit 4/10</span>
+        <span class="tagi t-grey">Expressive</span>
+        <a href="https://www.linkedin.com/in/ACwAAASjliwBl747OtlWtr2aiFWWk4V5d9COsvo" target="_blank" style="font-size:11px;color:var(--primary);font-weight:700;margin-left:auto;text-decoration:none;">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Kara Henley -->
+    <div class="pcard">
+      <div class="ph">
+        <div>
+          <div class="nm">Kara Henley</div>
+          <div class="rl">Special Event Manager · Fox Restaurant Concepts</div>
+        </div>
+        <span class="tagi t-red" style="margin-left:auto">low fit</span>
+      </div>
+      <div class="sig">Venue-based private dining events. Could occasionally book entertainment for large buyouts or corporate client events. Fit: 4/10</div>
+      <div class="dm">Hi Kara, managing special events across multiple Fox Restaurant venues in Phoenix is a different kind of challenge every week. I work with Arizona event teams on large-group engagement experiences. Connecting with event professionals in the Phoenix hospitality space. Good to meet you.</div>
+      <div class="score-row">
+        <span class="tagi t-red">Fit 4/10</span>
+        <span class="tagi t-grey">Expressive / Driver</span>
+        <a href="https://www.linkedin.com/in/ACwAADbG_XoB08MEz3EAzDmhW95e8z_RSdbJpuE" target="_blank" style="font-size:11px;color:var(--primary);font-weight:700;margin-left:auto;text-decoration:none;">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ CLOSING NOTE ═══════ -->
+  <div class="note">Open your highest-signal prospect first: <b>Wayne Gavril at the City of Tempe.</b> He has been there 20 years. That means recurring annual event budgets, institutional relationships, and the kind of vendor loyalty that turns one event into five. He is cold, so the sequence is built for patience. Connect today, then let message 2 do the work. Every DM here is a draft. You send, after you read it. Nothing was sent on your behalf.</div>
+
+  <footer>The brain thinks. The team works. You approve. · <b>Built by Daniel Paul · Purely Personal</b></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  window.addEventListener('load', function(){
+    if(!window.gsap) return;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.ohead', {y:26, opacity:0, scale:.98, duration:.7, ease:'power3.out'});
+    gsap.from('.ohead h1', {y:14, opacity:0, duration:.7, delay:.12, ease:'power3.out'});
+    gsap.from('.card,.stat,.pcard,.seq,.note,.flag', {
+      y:20, opacity:0, duration:.55, stagger:.06, ease:'power2.out',
+      scrollTrigger:{trigger:'.doc', start:'top 85%'}
+    });
+    gsap.utils.toArray('.count').forEach(function(el){
+      var to = +el.dataset.to, o = {v:0};
+      gsap.to(o, {v:to, duration:1.4, ease:'power2.out',
+        scrollTrigger:{trigger:el, start:'top 92%'},
+        onUpdate: function(){ el.textContent = Math.round(o.v).toLocaleString(); }
+      });
+    });
+  });
+</script>
+</body>
+</html>
